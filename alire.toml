@@ -1,0 +1,17 @@
+name = "queue_example"
+description = "A multi-task blocking queue in Ada 2012 - teaching example"
+version = "0.1.0"
+
+authors = [""]
+maintainers = []
+licenses = "MIT"
+tags = ["education", "concurrency", "ada"]
+
+# Both GPR files belong to this crate.  The library project is the primary
+# one; the test project produces the test_runner executable.
+project-files = ["queue_example.gpr", "tests/queue_tests.gpr"]
+executables = ["test_runner"]
+
+[[depends-on]]
+aunit = "*"
+gnat = ">=12"

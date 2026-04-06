@@ -1,0 +1,25 @@
+--  Test project file.
+--
+--  Build with:  alr build
+--  Run  with:   alr run test_runner
+--
+--  AUnit is declared as a dependency in alire.toml and resolved automatically
+--  by ALIRE.  The root library project provides the production sources.
+
+with "aunit";
+with "../queue_example.gpr";
+
+project Queue_Tests is
+
+   for Source_Dirs use (".");
+   for Object_Dir  use "../obj/tests";
+   for Exec_Dir    use "../bin";
+   for Main        use ("test_runner.adb");
+
+   package Compiler is
+      --  Mirror the switches used in the library project so that assertions
+      --  and warnings are consistent across production and test code.
+      for Default_Switches ("Ada") use ("-gnat12", "-gnata", "-gnatwa");
+   end Compiler;
+
+end Queue_Tests;

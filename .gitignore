@@ -1,0 +1,7 @@
+# Build artefacts
+obj/
+bin/
+
+# ALIRE-generated configuration and cache
+alire/
+config/

@@ -1,0 +1,20 @@
+--  Main project file.
+--
+--  Reference this file in .vscode/settings.json so that the Ada language
+--  server indexes the src/ directory for IntelliSense and navigation.
+--
+--  Build with:  gprbuild -P queue_example.gpr
+
+project Queue_Example is
+
+   for Source_Dirs use ("src");
+   for Object_Dir  use "obj/main";
+
+   package Compiler is
+      --  -gnat12  : enforce the Ada 2012 standard
+      --  -gnata   : enable assertion checking so Pre/Post aspects are active
+      --  -gnatwa  : enable all warnings
+      for Default_Switches ("Ada") use ("-gnat12", "-gnata", "-gnatwa");
+   end Compiler;
+
+end Queue_Example;

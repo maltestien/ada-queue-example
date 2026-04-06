@@ -1,0 +1,19 @@
+{
+   "version": "2.0.0",
+   "tasks": [
+      {
+         "label": "Build library",
+         "type": "shell",
+         "command": "LIBRARY_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib alr build",
+         "group": { "kind": "build", "isDefault": true },
+         "problemMatcher": "$ada"
+      },
+      {
+         "label": "Build and run tests",
+         "type": "shell",
+         "command": "LIBRARY_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib alr run test_runner",
+         "group": "test",
+         "problemMatcher": "$ada"
+      }
+   ]
+}
